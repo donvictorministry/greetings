@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d2235">
+<meta name="color-scheme" content="dark">
+<title>Season's Greetings from Rev. Don Victor, Ph.D.</title>
+<meta name="description" content="Christmas and New Year greetings from Rev. Don Victor, Ph.D.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Merry Christmas from Rev. Don Victor, Ph.D.">
+<meta property="og:description" content="Season’s greetings to you and your family. May this season bring you joy, peace, renewed hope, and abundant blessings.">
+<!-- PASTE your full https image link below (used by WhatsApp and Facebook) -->
+<meta property="og:image" content="PASTE_OG_IMAGE_URL_HERE">
+<style>
+:root{--acc:#c8372d;--dark:#8d1c15;--gold:#f2c14e;--soft:#ffe49c;--paper:#fbf3e0;--ink:#2c1d13;--pine:#1b5e43;--night:#0d2235}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:19px}
+body{width:100dvw;min-height:100dvh;overflow-x:hidden;font-family:Roboto,system-ui,sans-serif;font-size:20px;line-height:1.55;color:#fff;background:var(--night);text-align:center}
+button{font:inherit;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#snow{position:fixed;inset:0;width:100dvw;height:100dvh;pointer-events:none;z-index:2}
+
+/* Cover: fills the whole screen */
+.cover{width:100dvw;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top) 14px 0;background:linear-gradient(170deg,var(--acc),var(--dark))}
+.lights{display:flex;justify-content:space-around;width:100%}
+.lights i{width:18px;height:46px;transform-origin:50% 0;animation:sway 3.6s ease-in-out infinite alternate;background:radial-gradient(circle at 50% 36px,#fff 0 2px,var(--gold) 4px 9px,transparent 10px),linear-gradient(var(--soft),var(--soft)) 50% 0/2px 28px no-repeat}
+.lights i:nth-child(even){animation-delay:-1.8s}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+
+/* Opening card always fits one screen: only the tree shrinks */
+html,body{overflow:hidden;height:100dvh}
+.cover{height:100dvh;overflow:hidden;gap:8px;padding-bottom:calc(env(safe-area-inset-bottom) + 14px)}
+.cover>*{flex:none}
+.cover>.lights{height:30px}
+.cover>.lights i{height:30px;background:radial-gradient(circle at 50% 20px,#fff 0 2px,var(--gold) 4px 9px,transparent 10px),linear-gradient(var(--soft),var(--soft)) 50% 0/2px 12px no-repeat}
+.cover>.tree{flex:0 1 138px;min-height:0}
+.cover>div:has(h1){width:100%}
+.cover h1{line-height:1}
+.cover h1 svg{display:block;width:100%;height:auto}
+.cover h1 text{fill:var(--soft);font:700 38px Georgia,serif}
+
+/* Portrait: only the gear turns, the photo stays still */
+.portrait{position:relative;width:236px;height:236px;flex:none}
+.portrait svg{position:absolute;inset:0;width:236px;height:236px;animation:spin 18s linear infinite}
+.portrait img{position:absolute;left:28px;top:28px;width:180px;height:180px;border-radius:50%;object-fit:cover;background:var(--night);color:#fff}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+h1{font:700 2.4rem/1.1 Georgia,serif;color:var(--soft)}
+h2{font-size:1.45rem;line-height:1.25}
+.role{color:var(--soft);font-weight:600}
+.to{font-size:1.15rem;font-weight:700}
+.tree{width:130px;height:138px;flex:none}
+.btn{width:100%;min-height:60px;border-radius:999px;font-weight:800;font-size:1.1rem}
+.gold{background:var(--gold);color:#2b1b08}
+.green{background:#187f43;color:#fff}
+.line{background:transparent;color:var(--dark);border:2px solid var(--dark)}
+
+/* Full greeting */
+.full{position:fixed;inset:0;width:100dvw;height:100dvh;z-index:1;display:none;flex-direction:column;background:var(--paper);color:var(--ink)}
+.full.open{display:flex}
+.bar{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 6px) 6px 6px;background:var(--dark);color:#fff;border-bottom:3px solid var(--gold)}
+.bar strong{flex:1;text-align:left;font-size:1.15rem}
+.icon{width:54px;height:54px;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;flex:none}
+.icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.scroll{flex:1;overflow-y:auto;padding:24px 16px calc(env(safe-area-inset-bottom) + 28px);display:flex;flex-direction:column;align-items:center;gap:18px}
+.scroll>*{flex:none;width:100%}
+.scroll>.portrait{width:236px}
+.scroll>.tree{width:130px}
+.scroll h2,.season{color:var(--dark)}
+.scroll .role{color:var(--pine)}
+.season{font:700 2.2rem/1.15 Georgia,serif}
+.msg{text-align:left;display:flex;flex-direction:column;gap:14px}
+.wishes{text-align:left;padding:16px;border-radius:14px;background:#f8e7bd}
+.wishes h3{font-size:1.2rem;color:var(--dark);margin-bottom:8px}
+.verse{text-align:left;font-style:italic;padding:16px;border-radius:14px;background:#f3ddd0}
+.verse b{display:block;margin-top:8px;color:var(--dark);font-style:normal}
+.prayers{text-align:left;padding:16px;border-radius:14px;background:#e3ead8}
+.prayers h3{font-size:1.2rem;color:var(--pine);margin-bottom:8px}
+.prayers ul{padding-left:24px}
+.prayers li{margin-bottom:8px}
+.sign{border-top:1px dashed var(--dark);padding-top:16px}
+.sign b{display:block;font:700 1.45rem Georgia,serif;color:var(--dark)}
+.credit{border:2px solid var(--gold);border-radius:14px;padding:16px 6px;background:var(--night);color:#fff}
+.credit b{display:block;color:var(--soft)}
+.name,.sign b.name,.credit b.name{white-space:nowrap;font-size:clamp(19px,5.5vw,25px);padding:0 2vw}
+@media (prefers-reduced-motion:reduce){.lights i{animation:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="gear" viewBox="0 0 236 236">
+    <circle cx="118" cy="118" r="106" fill="none" stroke="#f2c14e" stroke-width="16" stroke-dasharray="14 13.75"/>
+    <circle cx="118" cy="118" r="96" fill="none" stroke="#f2c14e" stroke-width="10"/>
+    <circle cx="118" cy="118" r="96" fill="none" stroke="#8d1c15" stroke-width="3" stroke-dasharray="3 12"/>
+  </symbol>
+  <symbol id="tree" viewBox="0 0 160 170">
+    <path fill="#6b4226" d="M72 134h16v30H72z"/>
+    <path fill="#2f9a70" d="M80 24L38 76h84z"/>
+    <path fill="#288862" d="M80 48L26 106h108z"/>
+    <path fill="#1b5e43" d="M80 74L16 140h128z"/>
+    <path fill="none" stroke="#ffe49c" stroke-width="3" stroke-dasharray="4 3" d="M48 68q32 14 64 0M34 98q46 18 92 0M26 128q54 20 108 0"/>
+    <path fill="#f2c14e" d="M80 4l5 13h13L87 26l4 13-11-8-11 8 4-13-11-9h13z"/>
+    <g fill="#e04438"><circle cx="52" cy="92" r="6"/><circle cx="76" cy="116" r="6"/><circle cx="96" cy="66" r="5"/></g>
+    <g fill="#f2c14e"><circle cx="64" cy="64" r="5"/><circle cx="106" cy="96" r="5"/><circle cx="44" cy="126" r="6"/><circle cx="114" cy="124" r="6"/></g>
+  </symbol>
+</svg>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main class="cover">
+  <div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="portrait">
+    <svg aria-hidden="true"><use href="#gear"/></svg>
+    <!-- SWAP: replace PASTE_PHOTO_URL_HERE with your hosted photo link (only here) -->
+    <img id="photo" src="PASTE_PHOTO_URL_HERE" width="180" height="180" alt="Rev. Don Victor">
+  </div>
+  <div>
+    <h2 class="name">Rev. Don Victor, Ph.D.</h2>
+  </div>
+  <svg class="tree" aria-hidden="true"><use href="#tree"/></svg>
+  <div>
+    <h1><svg viewBox="0 0 360 48" role="img" aria-label="Merry Christmas"><text x="180" y="36" text-anchor="middle" textLength="324" lengthAdjust="spacingAndGlyphs">Merry Christmas</text></svg></h1>
+    <p class="to" id="coverTo">For You and Your Family</p>
+  </div>
+  <button class="btn gold" id="openBtn" type="button">Open Your Greeting</button>
+</main>
+
+<section class="full" id="full" aria-label="Your Christmas greeting">
+  <header class="bar">
+    <button class="icon" id="backBtn" type="button" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    </button>
+    <strong>Season's Greetings</strong>
+    <button class="icon" id="soundBtn" type="button" aria-label="Turn music off">
+      <svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path id="mute" d="M3 3l18 18" style="display:none"/></svg>
+    </button>
+  </header>
+
+  <div class="scroll" id="scroll">
+    <div class="portrait">
+      <svg aria-hidden="true"><use href="#gear"/></svg>
+      <img id="photoInside" width="180" height="180" alt="Rev. Chris Johnson">
+    </div>
+    <div>
+      <h2 class="name">Rev. Don Victor, Ph.D.</h2>
+    </div>
+    <svg class="tree" aria-hidden="true"><use href="#tree"/></svg>
+    <div>
+      <p class="season">Merry Christmas and a Blessed New Year</p>
+      <p class="to" id="dear">Beloved Friend and Family,</p>
+    </div>
+    <div class="wishes">
+      <h3>Christmas Wishes for You</h3>
+      <div class="msg" id="msg"></div>
+    </div>
+    <blockquote class="verse"><span id="verse"></span><b id="ref"></b></blockquote>
+    <div class="prayers">
+      <h3>Season Prayers for You</h3>
+      <ul id="prayers"></ul>
+    </div>
+    <div class="sign">
+      <p>With heartfelt love, prayers and blessings,</p>
+      <b class="name">Rev. Don Victor, Ph.D.</b>
+      <p class="role">Prophet of God | Trainer | Researcher | Christian Educator | Software Architect</p>
+    </div>
+    <div class="credit">
+      Designed and developed by
+      <b class="name">Rev. Don Victor, Ph.D.</b>
+      <p>&copy; 2026. All Rights Reserved.</p>
+    </div>
+    <button class="btn green" id="shareBtn" type="button">Share This Greeting</button>
+    <button class="btn line" id="closeBtn" type="button">Close</button>
+  </div>
+</section>
+
+<script>
+'use strict';
+/* Sender picks by link: #to=Name&t=1 (t: 0 crimson, 1 evergreen, 2 royal blue) */
+const THEMES = [
+  {acc:'#c8372d', dark:'#821811',
+   text:[
+    'What a joy and privilege it is to share this prophetic season with you.',
+    'Christmas reminds us that Emmanuel, God with us, still steps into human seasons to bring light where there was shadow, peace where there was unrest, and joy that the world cannot take away.',
+    'As we celebrate the birth of our Lord Jesus Christ, may our homes overflow with joy, our hearts be filled with peace, and our lives abound with testimonies.',
+    'May the New Year open before you with fresh grace, clear direction and the faithful goodness of God.'],
+   verse:'"For unto you is born this day in the city of David a Saviour, which is Christ the Lord... Glory to God in the highest, and on earth peace, good will toward men."',
+   ref:'Luke 2:11, 14',
+   prayers:['Divine peace and protection over every member of your family.','Good health and strength throughout the New Year.','Open doors, answered prayers and abundant testimonies.']},
+  {acc:'#15573e', dark:'#0b3324',
+   text:[
+    'Warmest Christmas greetings to you and everyone dear to you! In this holy season of light and thanksgiving, we give glory to God for His faithfulness that has carried us from month to month.',
+    'Just as the Star of Bethlehem guided seekers straight to the King of Kings, may the Spirit of the Lord order your steps into clarity, purpose, and restful victory in all that concerns you.',
+    'May Christ\'s abiding presence fill your heart with unshakeable hope today and crown your New Year with bountiful harvests.'],
+   verse:'"The people that walked in darkness have seen a great light: they that dwell in the land of the shadow of death, upon them hath the light shined."',
+   ref:'Isaiah 9:2',
+   prayers:['Unfailing light and divine direction in every decision ahead.','Good health, long life, and harmony within your home.','Grace to flourish in every work of your hands.']},
+  {acc:'#1b386e', dark:'#0e1f40',
+   text:[
+    'Grace and peace be multiplied unto you this Christmas season! Counting our blessings, I am deeply grateful for the bond of fellowship, faith, and goodwill we share.',
+    'As this year draws to a glorious close and a new chapter dawns, trust that the Lord who began a good work in your life is faithful to perfect and crown it with lovingkindness.',
+    'Have a joyous, peaceful Christmas celebration and a truly prosperous New Year overflowing with God\'s goodness.'],
+   verse:'"Thanks be unto God for his unspeakable gift... Thou crownest the year with thy goodness; and thy paths drop fatness."',
+   ref:'2 Corinthians 9:15 and Psalm 65:11',
+   prayers:['A New Year crowned with fresh mercies and answered prayers.','Protection over your going out and your coming in.','Overflowing joy and peace that passes all understanding.']}
+];
+
+const $ = id => document.getElementById(id);
+
+/* Read only rendering from the link */
+function render(){
+  const p = new URLSearchParams(location.hash.slice(1));
+  const to = (p.get('to') || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  const th = THEMES[Number(p.get('t'))] || THEMES[0];
+  document.documentElement.style.setProperty('--acc', th.acc);
+  document.documentElement.style.setProperty('--dark', th.dark);
+  $('coverTo').textContent = to ? 'For ' + to : 'For You and Your Family';
+  $('dear').textContent = to ? 'Dear ' + to + ',' : 'Beloved Friend and Family,';
+  const fill = (id, tag, list) => $(id).replaceChildren(...list.map(t => {
+    const el = document.createElement(tag);
+    el.textContent = t;
+    return el;
+  }));
+  fill('msg', 'p', th.text);
+  fill('prayers', 'li', th.prayers);
+  $('verse').textContent = th.verse;
+  $('ref').textContent = th.ref;
+}
+
+/* Carols (public domain), synthesised so no audio file is needed.
+   Capital = octave 4, small = octave 5, r = rest, number = beats */
+const JINGLE = 'E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2 E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 G1 G1 F1 D1 C4';
+const SILENT = 'G1.5 A.5 G1 E3 G1.5 A.5 G1 E3 d2 d1 B3 c2 c1 G3 A2 A1 c1.5 B.5 A1 G1.5 A.5 G1 E3 A2 A1 c1.5 B.5 A1 G1.5 A.5 G1 E3 d2 d1 f1.5 d.5 B1 c3 e3 c1 G1 E1 G1.5 F.5 D1 C3 r3';
+const JOY = 'c1 B.75 A.25 G1.5 F.5 E1 D1 C1.5 G.5 A1.5 A.5 B1.5 B.5 c3 c.5 c.5 B.5 A.5 G.5 G.75 F.25 E.5 c.5 c.5 B.5 A.5 G.5 G.75 F.25 E.5 E.5 E.5 E.5 E.5 E.5 E.25 F.25 G1.5 F.25 E.25 D.5 D.5 D.5 D.25 E.25 F1.5 E.25 D.25 C.5 c1 A.5 G.75 F.25 E.5 F.5 E1 D1 C2 r2';
+const WISH = 'G1 c1 c.5 d.5 c.5 B.5 A1 A1 A1 d1 d.5 e.5 d.5 c.5 B1 G1 G1 e1 e.5 f.5 e.5 d.5 c1 A1 G.5 G.5 A1 d1 B1 c2 r1';
+const BASE = {C:261.63, D:293.66, E:329.63, F:349.23, G:392, A:440, B:493.88};
+const CHORDS = {C:[130.81,164.81,196], D:[146.83,185,220], E:[164.81,207.65,246.94], F:[174.61,220,261.63], G:[196,246.94,293.66]};
+const JINGLE_H = 'C4 C4 C4 C4 F4 C4 D4 G4 C4 C4 C4 C4 F4 C4 G4 C4';
+const SILENT_H = 'C3 C3 C3 C3 G3 G3 C3 C3 F3 F3 C3 C3 F3 F3 C3 C3 G3 G3 C3 C3 C3 G3 C3 C3';
+const JOY_H = 'C7.5 C.5 F2 G2 C3 C8 C3 C2 G2 G2 C2 F2 G2 C4';
+const WISH_H = 'r1 C3 F3 D3 G3 E3 F3 G3 C3';
+
+/* tune, chords, seconds per beat, loudness */
+const PLAN = [
+  [JINGLE, JINGLE_H, .42, .85],
+  [SILENT, SILENT_H, .7, .7],
+  [JOY, JOY_H, .55, 1],
+  [WISH, WISH_H, .42, .9],
+  [JINGLE, JINGLE_H, .42, 1],
+  [WISH, WISH_H, .44, 1]
+];
+
+/* One full round (over 2 minutes) as [start, frequency, length, volume, voice] */
+const SONG = [];
+let ROUND = 0;
+for(const [tune, chords, beat, loud] of PLAN){
+  let t = ROUND;
+  for(const n of tune.split(' ')){
+    const k = n[0], len = Number(n.slice(1)) * beat;
+    if(k !== 'r'){
+      const f = BASE[k.toUpperCase()] * (k === k.toLowerCase() ? 4 : 2);
+      SONG.push([t, f, len, .6 * loud, 'bell']);
+    }
+    t += len;
+  }
+  let c = ROUND;
+  for(const h of chords.split(' ')){
+    const notes = CHORDS[h[0]], len = Number(h.slice(1)) * beat;
+    if(notes) notes.forEach(f => SONG.push([c, f * 2, len, .09 * loud, 'pad']));
+    c += len;
+  }
+  ROUND = t;
+}
+SONG.sort((x, y) => x[0] - y[0]);
+
+let audio, booster, waves, timer, index = 0, origin = 0, muted = false;
+
+/* Bells ring and fade naturally; the soft chords swell underneath */
+function play([at, f, len, vol, voice]){
+  const t = origin + at, o = audio.createOscillator(), g = audio.createGain();
+  const end = t + (voice === 'bell' ? Math.max(len * 1.6, .7) : len);
+  o.setPeriodicWave(waves[voice]);
+  o.frequency.value = f;
+  g.gain.setValueAtTime(.0001, t);
+  if(voice === 'bell') g.gain.exponentialRampToValueAtTime(vol, t + .012);
+  else{
+    g.gain.exponentialRampToValueAtTime(vol, t + Math.min(.35, len / 3));
+    g.gain.setValueAtTime(vol, t + len * .7);
+  }
+  g.gain.exponentialRampToValueAtTime(.0001, end);
+  o.connect(g).connect(booster);
+  o.start(t);
+  o.stop(end + .02);
+}
+
+function schedule(){
+  while(origin + SONG[index][0] < audio.currentTime + 1.5){
+    play(SONG[index]);
+    if(++index === SONG.length){ index = 0; origin += ROUND; }
+  }
+}
+
+/* Browsers allow sound only after a tap, so it starts when the card is opened */
+function startMusic(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if(!AC || muted) return;
+  if(!audio){
+    audio = new AC();
+    const wave = h => audio.createPeriodicWave(new Float32Array(h.length), new Float32Array(h));
+    waves = {bell:wave([0,1,.28,.08,.1]), pad:wave([0,1,.15])};
+    const limiter = audio.createDynamicsCompressor();
+    limiter.threshold.value = -10;
+    limiter.ratio.value = 20;
+    limiter.attack.value = .002;
+    booster = audio.createGain();
+    booster.gain.value = 1.5;
+    booster.connect(limiter).connect(audio.destination);
+    const echo = audio.createDelay(), fade = audio.createGain();
+    echo.delayTime.value = .24;
+    fade.gain.value = .22;
+    booster.connect(echo).connect(fade).connect(limiter);
+    origin = audio.currentTime + .1;
+    timer = setInterval(schedule, 250);
+  }
+  audio.resume();
+  schedule();
+}
+
+$('soundBtn').onclick = () => {
+  muted = !muted;
+  $('mute').style.display = muted ? '' : 'none';
+  $('soundBtn').setAttribute('aria-label', muted ? 'Turn music on' : 'Turn music off');
+  if(muted) audio && audio.suspend();
+  else startMusic();
+};
+document.addEventListener('visibilitychange', () => {
+  if(!audio) return;
+  if(document.hidden) audio.suspend();
+  else if(!muted && $('full').classList.contains('open')) audio.resume();
+});
+
+/* Open and close, including the Android Back button */
+function show(open){
+  $('full').classList.toggle('open', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+  if(open){ $('scroll').scrollTop = 0; startMusic(); }
+  else if(audio) audio.suspend();
+}
+$('openBtn').onclick = () => { history.pushState({card:1}, ''); show(true); };
+$('backBtn').onclick = $('closeBtn').onclick = () => history.back();
+window.onpopstate = () => show(Boolean(history.state && history.state.card));
+
+$('shareBtn').onclick = async () => {
+  const data = {title:'Season\'s Greetings', text:'Merry Christmas and Happy New Year from Rev. Chris Johnson, Ph.D.', url:location.href};
+  if(navigator.share){
+    try{ await navigator.share(data); return; }
+    catch(e){ if(e.name === 'AbortError') return; }
+  }
+  window.open('https://wa.me/?text=' + encodeURIComponent(data.text + ' ' + data.url), '_blank', 'noopener');
+};
+
+/* Snow */
+const cv = $('snow'), cx = cv.getContext('2d');
+let flakes = [];
+function size(){
+  cv.width = innerWidth;
+  cv.height = innerHeight;
+  flakes = Array.from({length:50}, () => ({x:Math.random() * cv.width, y:Math.random() * cv.height, r:1 + Math.random() * 2, v:.3 + Math.random() * .8}));
+}
+function fall(){
+  cx.clearRect(0, 0, cv.width, cv.height);
+  cx.fillStyle = 'rgba(255,255,255,.75)';
+  for(const f of flakes){
+    f.y = f.y > cv.height ? -4 : f.y + f.v;
+    cx.beginPath();
+    cx.arc(f.x, f.y, f.r, 0, 6.283);
+    cx.fill();
+  }
+  requestAnimationFrame(fall);
+}
+
+/* One photo link feeds both views */
+$('photoInside').src = $('photo').getAttribute('src');
+window.onhashchange = render;
+addEventListener('resize', size);
+render();
+size();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches) fall();
+if(history.state && history.state.card) show(true);
+</script>
+</body>
+</html>
