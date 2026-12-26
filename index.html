@@ -353,7 +353,7 @@ $('backBtn').onclick = $('closeBtn').onclick = () => history.back();
 window.onpopstate = () => show(Boolean(history.state && history.state.card));
 
 $('shareBtn').onclick = async () => {
-  const data = {title:'Season\'s Greetings', text:'Merry Christmas and Happy New Year from Rev. Chris Johnson, Ph.D.', url:location.href};
+  const data = {title:'Season\'s Greetings', text:'Merry Christmas and Happy New Year from Rev. Don Victor, Ph.D.', url:location.href};
   if(navigator.share){
     try{ await navigator.share(data); return; }
     catch(e){ if(e.name === 'AbortError') return; }
