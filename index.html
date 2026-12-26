@@ -141,23 +141,23 @@ h2{font-size:1.45rem;line-height:1.25}
   <div class="scroll" id="scroll">
     <div class="portrait">
       <svg aria-hidden="true"><use href="#gear"/></svg>
-      <img id="photoInside" width="180" height="180" alt="Rev. Chris Johnson">
+      <img id="photoInside" width="180" height="180" alt="Rev. Don Victor">
     </div>
     <div>
       <h2 class="name">Rev. Don Victor, Ph.D.</h2>
     </div>
     <svg class="tree" aria-hidden="true"><use href="#tree"/></svg>
     <div>
-      <p class="season">Merry Christmas and a Blessed New Year</p>
-      <p class="to" id="dear">Beloved Friend and Family,</p>
+      <p class="season">Merry Christmas and Happy New Year in Advance</p>
+      <p class="to" id="dear"></p>
     </div>
     <div class="wishes">
-      <h3>Christmas Wishes for You</h3>
+      <h3>Beloved,</h3>
       <div class="msg" id="msg"></div>
     </div>
     <blockquote class="verse"><span id="verse"></span><b id="ref"></b></blockquote>
     <div class="prayers">
-      <h3>Season Prayers for You</h3>
+      <h3>Season Prayers</h3>
       <ul id="prayers"></ul>
     </div>
     <div class="sign">
@@ -181,10 +181,10 @@ h2{font-size:1.45rem;line-height:1.25}
 const THEMES = [
   {acc:'#c8372d', dark:'#821811',
    text:[
-    'What a joy and privilege it is to share this prophetic season with you.',
-    'Christmas reminds us that Emmanuel, God with us, still steps into human seasons to bring light where there was shadow, peace where there was unrest, and joy that the world cannot take away.',
-    'As we celebrate the birth of our Lord Jesus Christ, may our homes overflow with joy, our hearts be filled with peace, and our lives abound with testimonies.',
-    'May the New Year open before you with fresh grace, clear direction and the faithful goodness of God.'],
+    'What a joy and privilege it is to share this beautiful and prophetic season with you.',
+    'Christmas is a profound reminder of God\'s unfailing love for humanity. Through the birth of our Lord Jesus Christ, we celebrate Emmanuel, God with us, whose presence brings light to darkness, peace to troubled hearts, and hope for a glorious tomorrow.',
+    'May this season fill your home with joy, strengthen your heart with peace, and usher your life into greater testimonies.',
+    'Wishing you a glorious Christmas and God\'s abundant blessings!.'],
    verse:'"For unto you is born this day in the city of David a Saviour, which is Christ the Lord... Glory to God in the highest, and on earth peace, good will toward men."',
    ref:'Luke 2:11, 14',
    prayers:['Divine peace and protection over every member of your family.','Good health and strength throughout the New Year.','Open doors, answered prayers and abundant testimonies.']},
@@ -216,7 +216,7 @@ function render(){
   document.documentElement.style.setProperty('--acc', th.acc);
   document.documentElement.style.setProperty('--dark', th.dark);
   $('coverTo').textContent = to ? 'For ' + to : 'For You and Your Family';
-  $('dear').textContent = to ? 'Dear ' + to + ',' : 'Beloved Friend and Family,';
+  $('dear').textContent = to ? 'Dear ' + to + ',' : '';
   const fill = (id, tag, list) => $(id).replaceChildren(...list.map(t => {
     const el = document.createElement(tag);
     el.textContent = t;
